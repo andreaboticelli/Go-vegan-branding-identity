@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=IBM+Plex+Sans:wght@300;400;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0a08;
+    color: #f0ead6;
+    font-family: 'IBM Plex Mono', monospace;
+    min-height: 100vh;
+  }
+
+  .doc {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  /* HEADER */
+  .cover {
+    border: 1.5px solid #d4f000;
+    padding: 40px 32px;
+    margin-bottom: 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 8px; height: 100%;
+    background: #d4f000;
+  }
+  .cover-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #d4f000;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .cover-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: clamp(32px, 6vw, 64px);
+    font-weight: 700;
+    line-height: 1;
+    color: #f0ead6;
+    margin-bottom: 8px;
+  }
+  .cover-title span {
+    color: #d4f000;
+  }
+  .cover-sub {
+    font-size: 11px;
+    color: #888;
+    letter-spacing: 2px;
+    margin-top: 24px;
+  }
+  .cover-arabic {
+    position: absolute;
+    right: 48px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 48px;
+    color: rgba(212,240,0,0.12);
+    letter-spacing: -2px;
+    direction: rtl;
+  }
+
+  /* SECTIONS */
+  .section {
+    margin-bottom: 64px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    border-bottom: 0.5px solid #333;
+    padding-bottom: 12px;
+  }
+  .section-num {
+    font-size: 10px;
+    color: #d4f000;
+    letter-spacing: 3px;
+  }
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #f0ead6;
+  }
+
+  /* PALETTE */
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 2px;
+  }
+  .swatch {
+    height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 10px 12px;
+    position: relative;
+  }
+  .swatch-name {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .swatch-hex {
+    font-size: 10px;
+    opacity: 0.6;
+    margin-top: 2px;
+  }
+  .sw-acid    { background: #d4f000; color: #0a0a08; }
+  .sw-black   { background: #0a0a08; color: #f0ead6; border: 0.5px solid #333; }
+  .sw-sand    { background: #f0ead6; color: #0a0a08; }
+  .sw-brick   { background: #c84b2f; color: #f0ead6; }
+  .sw-copper  { background: #d4803a; color: #0a0a08; }
+  .sw-teal    { background: #1a6b5a; color: #f0ead6; }
+  .sw-mid     { background: #2c2c20; color: #f0ead6; }
+
+  /* TYPOGRAPHY */
+  .type-specimen {
+    margin-bottom: 24px;
+    padding: 24px;
+    border: 0.5px solid #333;
+  }
+  .type-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #d4f000;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .type-display {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1;
+    color: #f0ead6;
+  }
+  .type-arabic-display {
+    font-size: 48px;
+    direction: rtl;
+    line-height: 1.2;
+    color: #d4f000;
+  }
+  .type-body {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #b0a890;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 300;
+  }
+  .type-meta {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #555;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  /* ELEMENTS */
+  .elements-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .element-card {
+    border: 0.5px solid #333;
+    padding: 24px;
+  }
+  .element-card h4 {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #d4f000;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  /* TEXTURE DEMO */
+  .texture-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-bottom: 24px;
+  }
+  .texture-swatch {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #555;
+  }
+  .tx-grain { background: repeating-linear-gradient(0deg, #111 0px, #0f0f0a 1px, #141410 2px, #0a0a08 3px); }
+  .tx-halftone { background: radial-gradient(circle, #222 1px, transparent 1px); background-size: 6px 6px; }
+  .tx-scan { background: repeating-linear-gradient(0deg, transparent 0px, transparent 3px, rgba(212,240,0,0.03) 3px, rgba(212,240,0,0.03) 4px); }
+  .tx-noise { background: #0f0f0c; }
+
+  /* LOGO ZONE */
+  .logo-zone {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .logo-bg {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+  }
+  .logo-dark { background: #0a0a08; border: 0.5px solid #333; }
+  .logo-light { background: #f0ead6; }
+  .logo-acid { background: #d4f000; }
+  .logo-brick { background: #c84b2f; }
+
+  .logo-mark {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1;
+  }
+  .logo-en { font-size: 28px; letter-spacing: 2px; }
+  .logo-ar { font-size: 36px; direction: rtl; margin-bottom: 4px; }
+  .logo-tagline { font-size: 8px; letter-spacing: 4px; text-transform: uppercase; margin-top: 8px; opacity: 0.6; }
+
+  /* TONE */
+  .tone-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .tone-card {
+    padding: 20px 24px;
+    border-left: 3px solid #d4f000;
+    background: #111;
+  }
+  .tone-card h4 {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #d4f000;
+    margin-bottom: 12px;
+  }
+  .tone-card p {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 13px;
+    color: #b0a890;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* USAGE EXAMPLES */
+  .example-strip {
+    background: #111;
+    border: 0.5px solid #333;
+    padding: 32px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  .ex-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #555;
+    text-transform: uppercase;
+    white-space: nowrap;
+    min-width: 80px;
+  }
+  .ex-content {
+    flex: 1;
+  }
+
+  /* DO / DON'T */
+  .dont-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .rule-card {
+    padding: 24px;
+    border: 0.5px solid #333;
+  }
+  .rule-do { border-top: 3px solid #d4f000; }
+  .rule-dont { border-top: 3px solid #c84b2f; }
+  .rule-tag {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+  .do-tag { color: #d4f000; }
+  .dont-tag { color: #c84b2f; }
+  .rule-card p {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #b0a890;
+    font-weight: 300;
+  }
+
+  /* GRID SYSTEM */
+  .grid-demo {
+    border: 0.5px solid #333;
+    padding: 24px;
+    position: relative;
+  }
+  .grid-overlay {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 8px;
+    height: 120px;
+  }
+  .grid-col {
+    background: rgba(212,240,0,0.06);
+    border: 0.5px solid rgba(212,240,0,0.2);
+  }
+
+  /* DIVIDERS */
+  .divider {
+    height: 0.5px;
+    background: #222;
+    margin: 48px 0;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 0.5px solid currentColor;
+    margin: 4px 4px 4px 0;
+  }
+  .tag-acid { color: #d4f000; }
+  .tag-brick { color: #c84b2f; }
+  .tag-copper { color: #d4803a; }
+  .tag-teal { color: #1a6b5a; }
+
+  .stamp {
+    display: inline-block;
+    border: 2px solid #c84b2f;
+    color: #c84b2f;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    transform: rotate(-3deg);
+    font-weight: 700;
+  }
+
+  .mono-note {
+    font-size: 10px;
+    color: #555;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  .half-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .full-example {
+    background: #c84b2f;
+    padding: 32px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    min-height: 180px;
+    position: relative;
+    overflow: hidden;
+  }
+  .full-example::after {
+    content: 'إعلان هام';
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-size: 60px;
+    color: rgba(0,0,0,0.15);
+    white-space: nowrap;
+  }
+  .full-example-text {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 700;
+    font-size: 28px;
+    color: #f0ead6;
+    line-height: 1;
+    z-index: 1;
+  }
+  .full-example-ar {
+    font-size: 40px;
+    color: #d4f000;
+    direction: rtl;
+    z-index: 1;
+  }
+
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .principle {
+    background: #111;
+    padding: 24px 20px;
+    border-top: 2px solid #d4f000;
+  }
+  .principle-num {
+    font-size: 36px;
+    font-weight: 700;
+    color: rgba(212,240,0,0.2);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .principle h4 {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #f0ead6;
+    margin-bottom: 8px;
+  }
+  .principle p {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 12px;
+    color: #888;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ══ REFERENCE BOARD ══════════════════════════════════════ */
+  .ref-group { margin-bottom: 48px; }
+  .ref-group-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .ref-group-bar { width: 4px; height: 28px; flex-shrink: 0; }
+  .ref-group-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; }
+  .ref-group-sub { font-size: 9px; color: #444; letter-spacing: 1px; }
+  .ref-grid-321 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2px; }
+  .ref-grid-123 { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 2px; }
+  .ref-photo { position: relative; overflow: hidden; height: 220px; background: #1a1a14; }
+  .ref-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ref-photo-label {
+    position: absolute; bottom: 0; left: 0; right: 0; padding: 10px 12px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.9));
+    font-size: 8px; letter-spacing: 2px; text-transform: uppercase; line-height: 1.4;
+  }
+  .ref-extract {
+    background: #111; border: 0.5px solid #333; padding: 16px 14px; height: 220px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .ref-extract-title { font-size: 8px; letter-spacing: 2px; color: #444; text-transform: uppercase; margin-bottom: 10px; }
+  .ref-extract-use { font-size: 9px; color: #555; border-top: 0.5px solid #333; padding-top: 8px; line-height: 1.5; }
+
+  /* ══ PHOTO TREATMENT ══════════════════════════════════════ */
+  .treatment-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-bottom: 24px; }
+  .tcard { background: #111; }
+  .tcard-img { width: 100%; height: 130px; object-fit: cover; display: block; }
+  .tcard-info { padding: 10px 12px; border-top: 0.5px solid #222; }
+  .tcard-name { font-size: 9px; font-weight: 700; color: #d4f000; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
+  .tcard-desc { font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; color: #666; line-height: 1.4; font-weight: 300; }
+  .tcard-filter { font-size: 9px; color: #333; letter-spacing: 1px; margin-top: 5px; font-family: 'IBM Plex Mono', monospace; }
+
+  /* ══ MEDIUM MOCKUPS ═══════════════════════════════════════ */
+  .mockup-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px; align-items: start; }
+  .mock-label { font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: #555; margin-bottom: 10px; }
+  .mock-format { font-size: 8px; letter-spacing: 1px; color: #333; margin-top: 6px; line-height: 1.5; }
+
+  /* Instagram Post 1:1 */
+  .ig-post-mock { position: relative; aspect-ratio: 1/1; overflow: hidden; background: #111; display: block; }
+  .ig-post-mock > img { width: 100%; height: 100%; object-fit: cover; display: block; filter: contrast(1.3) saturate(0.75) sepia(0.1); }
+  .ig-post-overlay {
+    position: absolute; inset: 0; padding: 14px; display: flex; flex-direction: column; justify-content: space-between;
+    background: linear-gradient(180deg, rgba(10,10,8,0.4) 0%, transparent 35%, transparent 55%, rgba(10,10,8,0.75) 100%);
+  }
+  .ig-post-meta { font-size: 7px; letter-spacing: 2px; color: rgba(240,234,214,0.35); text-transform: uppercase; }
+  .ig-post-arabic { font-size: clamp(22px, 4vw, 34px); color: #d4f000; direction: rtl; line-height: 1; }
+  .ig-post-ru { font-size: 11px; font-weight: 700; color: #f0ead6; letter-spacing: 2px; text-transform: uppercase; margin-top: 2px; }
+  .ig-post-vbar { position: absolute; right: 0; top: 0; bottom: 0; width: 5px; background: #d4f000; }
+
+  /* Instagram Story 9:16 */
+  .ig-story-mock { aspect-ratio: 9/16; max-height: 420px; width: 100%; position: relative; overflow: hidden; background: #0a0a08; }
+  .ig-story-mock > img { width: 100%; height: 100%; object-fit: cover; display: block; filter: contrast(1.4) saturate(0.55) brightness(0.65); }
+  .ig-story-overlay { position: absolute; inset: 0; padding: 20px 14px; display: flex; flex-direction: column; justify-content: space-between; }
+  .story-arabic-big { font-size: clamp(38px, 8vw, 54px); color: #d4f000; direction: rtl; line-height: 1; }
+  .story-ru-title { font-size: 13px; font-weight: 700; color: #f0ead6; letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+  .story-body-text { font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; color: #b0a890; font-weight: 300; line-height: 1.5; margin-top: 8px; }
+
+  /* Menu Card */
+  .menu-card-mock { background: #f0ead6; overflow: hidden; min-height: 320px; display: flex; flex-direction: column; }
+  .menu-card-photo { width: 100%; height: 155px; object-fit: cover; display: block; filter: contrast(1.1) saturate(1.05); }
+  .menu-card-body { padding: 16px 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .menu-card-arabic { font-size: 24px; direction: rtl; color: #c84b2f; line-height: 1; margin-bottom: 6px; }
+  .menu-card-title { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 700; color: #0a0a08; letter-spacing: 1px; text-transform: uppercase; }
+  .menu-card-desc { font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; color: #666; line-height: 1.5; font-weight: 300; margin-top: 6px; }
+  .menu-card-price { font-family: 'IBM Plex Mono', monospace; font-size: 18px; font-weight: 700; color: #0a0a08; margin-top: 10px; }
+
+  /* Poster mockup */
+  .poster-mock { min-height: 440px; position: relative; overflow: hidden; background: #c84b2f; display: flex; flex-direction: column; justify-content: space-between; padding: 28px 24px; }
+  .poster-mock > img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+    filter: contrast(1.5) saturate(0.25) sepia(0.15); mix-blend-mode: multiply; opacity: 0.55;
+  }
+  .poster-z { position: relative; z-index: 2; }
+  .poster-arabic-bg {
+    position: absolute; right: -20px; top: 50%; transform: translateY(-50%);
+    font-size: 110px; color: rgba(0,0,0,0.1); direction: rtl; z-index: 1; white-space: nowrap; pointer-events: none;
+  }
+  .poster-vbar { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: #d4f000; z-index: 3; }
+  .poster-meta { font-size: 8px; letter-spacing: 3px; color: rgba(240,234,214,0.5); text-transform: uppercase; }
+  .poster-arabic { font-size: clamp(38px, 7vw, 60px); color: #d4f000; direction: rtl; line-height: 1; margin: 10px 0 6px; }
+  .poster-ru-title { font-size: clamp(20px, 4vw, 32px); font-weight: 700; color: #f0ead6; line-height: 1; }
+  .poster-sub { font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; color: rgba(240,234,214,0.6); margin-top: 8px; font-weight: 300; }
+
+  /* Extended palette */
+  .sw-violet { background: #2d1b4e; color: #d4f000; }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="cover-label">Brand Identity Document · v2.0 · 2025–2026</div>
+    <div class="cover-title">GO<span>VEGAN</span></div>
+    <div class="cover-title" style="color:#888; font-size: clamp(16px,3vw,28px); margin-top:4px;">ACID ARAB IDENTITY</div>
+    <div class="cover-arabic">گو ويغان</div>
+    <div class="cover-sub">Дизайн-документ фирменного стиля · Санкт-Петербург · كافيه نباتي</div>
+  </div>
+
+  <!-- CONCEPT -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">00</span>
+      <span class="section-title">Концепция</span>
+    </div>
+    <div class="principles">
+      <div class="principle">
+        <div class="principle-num">01</div>
+        <h4>Андерграунд медины</h4>
+        <p>Ближневосточная культура — не экзотика, а живая городская среда. Кассеты, граффити, рынок, клуб. Плакаты как крик, еда как ритуал.</p>
+      </div>
+      <div class="principle">
+        <div class="principle-num">02</div>
+        <h4>Веганство как древность</h4>
+        <p>Арабская кухня — одна из старейших растительных традиций. Фалафель, хумус, мезе — не тренд, а тысячелетия. Это наше оружие против страха к "другому".</p>
+      </div>
+      <div class="principle">
+        <div class="principle-num">03</div>
+        <h4>Мост без пафоса</h4>
+        <p>Питерская молодёжь встречает арабскую улицу. Никакой экзотификации, никакой стерильности. Грязь и красота, арабский + кириллица + латиница рядом.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PALETTE -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <span class="section-title">Цветовая палитра</span>
+    </div>
+    <div class="palette-grid">
+      <div class="swatch sw-acid">
+        <div class="swatch-name">ACID<br>YELLOW</div>
+        <div class="swatch-hex">#D4F000</div>
+      </div>
+      <div class="swatch sw-black">
+        <div class="swatch-name">MEDINA<br>BLACK</div>
+        <div class="swatch-hex">#0A0A08</div>
+      </div>
+      <div class="swatch sw-sand">
+        <div class="swatch-name">DESERT<br>SAND</div>
+        <div class="swatch-hex">#F0EAD6</div>
+      </div>
+      <div class="swatch sw-brick">
+        <div class="swatch-name">SPICE<br>BRICK</div>
+        <div class="swatch-hex">#C84B2F</div>
+      </div>
+      <div class="swatch sw-copper">
+        <div class="swatch-name">SOUK<br>COPPER</div>
+        <div class="swatch-hex">#D4803A</div>
+      </div>
+      <div class="swatch sw-teal">
+        <div class="swatch-name">NILE<br>TEAL</div>
+        <div class="swatch-hex">#1A6B5A</div>
+      </div>
+      <div class="swatch sw-mid">
+        <div class="swatch-name">ASPHALT<br>NIGHT</div>
+        <div class="swatch-hex">#2C2C20</div>
+      </div>
+      <div class="swatch sw-violet">
+        <div class="swatch-name">ARAK<br>VIOLET</div>
+        <div class="swatch-hex">#2D1B4E</div>
+      </div>
+    </div>
+    <div style="margin-top: 16px;">
+      <p class="mono-note">Основная пара: MEDINA BLACK + ACID YELLOW → сигнал, предупреждение, андерграунд</p>
+      <p class="mono-note">Вторичная пара: DESERT SAND + SPICE BRICK → тепло, традиция, еда</p>
+      <p class="mono-note">Акцент: NILE TEAL → растительность, жизнь, арабская орнаментика</p>
+      <p class="mono-note" style="margin-top: 8px; padding: 8px 0; border-top: 0.5px solid #2a2a20;">Расширенная палитра: ARAK VIOLET #2D1B4E → для ночных событий, limited edition, специальных анонсов. Использовать редко — только как фон или оверлей.</p>
+    </div>
+  </div>
+
+  <!-- TYPOGRAPHY -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <span class="section-title">Типографика</span>
+    </div>
+
+    <div class="type-specimen">
+      <div class="type-label">Дисплейный · Latin / Кириллица — IBM Plex Mono Bold</div>
+      <div class="type-display">GO VEGAN<br>كافيه نباتي</div>
+      <div class="type-meta">Используется для заголовков плакатов, логотипа, акцентных надписей</div>
+    </div>
+
+    <div class="type-specimen">
+      <div class="type-label">Арабская каллиграфия — системный Arabic / Noto Naskh Arabic</div>
+      <div class="type-arabic-display">إعلان هام · هنا القاهرة</div>
+      <div class="type-meta">Крупные арабские надписи — обязательный элемент плакатов и постов. Всегда с кириллицей рядом</div>
+    </div>
+
+    <div class="type-specimen">
+      <div class="type-label">Основной текст — IBM Plex Sans Light / Regular</div>
+      <div class="type-body">Веганская кухня ближнего востока — это не новый тренд. Это тысячелетия фалафеля, мезе, хумуса и долмы. Мы только вспоминаем то, что всегда было.</div>
+      <div class="type-meta">Для описаний блюд, постов в соцсетях, буклетов</div>
+    </div>
+
+    <div class="type-specimen">
+      <div class="type-label">Технический / Марки — IBM Plex Mono Regular</div>
+      <div style="font-size: 12px; letter-spacing: 3px; color: #888; text-transform: uppercase;">OFFICIAL DOCUMENT · NOT FOR PUBLIC · SPB 2025 · RESTRICTED</div>
+      <div class="type-meta">Для служебных меток, штампов, номеров, подстрочников — имитация документа / кассеты</div>
+    </div>
+  </div>
+
+  <!-- TEXTURES & EFFECTS -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <span class="section-title">Текстуры и эффекты</span>
+    </div>
+    <div class="texture-row">
+      <div class="texture-swatch tx-grain"><span>Grain</span></div>
+      <div class="texture-swatch tx-halftone"><span>Halftone</span></div>
+      <div class="texture-swatch tx-scan"><span>Scanlines</span></div>
+      <div class="texture-swatch tx-noise"><span>Worn Paper</span></div>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px;">
+      <div style="padding: 16px; border: 0.5px solid #333;">
+        <div class="type-label" style="margin-bottom: 12px;">Обязательные эффекты</div>
+        <div class="tag tag-acid">Зернистость / Grain</div>
+        <div class="tag tag-acid">Складки бумаги</div>
+        <div class="tag tag-acid">Выцветание</div>
+        <div class="tag tag-acid">Растр / Halftone</div>
+        <div class="tag tag-acid">Сканлайны</div>
+        <div class="tag tag-acid">Оверпринт текста</div>
+      </div>
+      <div style="padding: 16px; border: 0.5px solid #333;">
+        <div class="type-label" style="margin-bottom: 12px;">Источники эстетики</div>
+        <div class="tag tag-brick">Кассетные обложки 80х</div>
+        <div class="tag tag-brick">Арабские газеты</div>
+        <div class="tag tag-brick">Советские документы</div>
+        <div class="tag tag-brick">Коллаж / фотомонтаж</div>
+        <div class="tag tag-brick">Шелкография</div>
+        <div class="tag tag-brick">Плакаты соуков</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRAPHIC ELEMENTS -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <span class="section-title">Графические элементы</span>
+    </div>
+    <div class="elements-grid">
+      <div class="element-card">
+        <h4>Штамп / Stamp</h4>
+        <div style="margin-bottom: 16px;">
+          <span class="stamp">RESTRICTED</span>
+        </div>
+        <div style="margin-bottom: 8px;">
+          <span class="stamp" style="border-color: #d4f000; color: #d4f000; transform: rotate(2deg);">نباتي · VEGAN</span>
+        </div>
+        <p class="mono-note" style="margin-top: 12px;">Штамп — ключевой элемент. Использовать на меню, постах, плакатах. Всегда повёрнут на ±2-5°</p>
+      </div>
+      <div class="element-card">
+        <h4>Маркировка / Labels</h4>
+        <div style="margin-bottom: 8px; font-size: 10px; letter-spacing: 2px; color: #888;">OFFICIAL PHOTOGRAPH · NOT TO BE RELEASED</div>
+        <div style="margin-bottom: 8px; font-size: 10px; letter-spacing: 2px; color: #888;">DD661 · SPB 2025 · الإسكندرية</div>
+        <div style="font-size: 10px; letter-spacing: 2px; color: #d4f000;">1B19 012 036 170</div>
+        <p class="mono-note" style="margin-top: 12px;">Технические маркировки имитируют архивные документы, кинокадры, военные снимки. Создают ощущение "найденного артефакта"</p>
+      </div>
+      <div class="element-card">
+        <h4>Геометрия / Geometry</h4>
+        <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 12px;">
+          <div style="width: 40px; height: 40px; border: 1.5px solid #d4f000;"></div>
+          <div style="width: 40px; height: 40px; border: 1.5px solid #c84b2f; transform: rotate(45deg);"></div>
+          <div style="width: 40px; height: 2px; background: #d4f000; flex: 1;"></div>
+          <div style="width: 8px; height: 80px; background: #d4f000;"></div>
+        </div>
+        <p class="mono-note">Вертикальная жёлтая полоса (из ref.1). Прямоугольники без скруглений. Диагональные линии. Никаких "мягких" форм</p>
+      </div>
+      <div class="element-card">
+        <h4>Коллаж / Collage</h4>
+        <div style="display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 12px;">
+          <div class="tag tag-teal">Старые фото</div>
+          <div class="tag tag-teal">Вырезки газет</div>
+          <div class="tag tag-teal">Ботаника</div>
+          <div class="tag tag-teal">Архивные снимки</div>
+          <div class="tag tag-teal">Еда крупным планом</div>
+        </div>
+        <p class="mono-note">Коллаж из разнородных материалов: арабские газеты + советская документация + ботанические иллюстрации + фото блюд</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGO -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <span class="section-title">Логотип / использование</span>
+    </div>
+    <div class="logo-zone">
+      <div class="logo-bg logo-dark">
+        <div class="logo-mark" style="color: #f0ead6;">
+          <div class="logo-ar" style="color:#d4f000;">گو ويغان</div>
+          <div class="logo-en">GO VEGAN</div>
+          <div class="logo-tagline" style="color:#888;">كافيه نباتي · санкт-петербург</div>
+        </div>
+      </div>
+      <div class="logo-bg logo-acid">
+        <div class="logo-mark" style="color: #0a0a08;">
+          <div class="logo-ar" style="color:#0a0a08; font-size:36px;">گو ويغان</div>
+          <div class="logo-en" style="color:#0a0a08;">GO VEGAN</div>
+          <div class="logo-tagline" style="color:rgba(0,0,0,0.4);">كافيه نباتي · санкт-петербург</div>
+        </div>
+      </div>
+      <div class="logo-bg logo-light">
+        <div class="logo-mark" style="color: #0a0a08;">
+          <div class="logo-ar" style="color:#c84b2f; font-size:36px;">گو ويغان</div>
+          <div class="logo-en" style="color:#0a0a08;">GO VEGAN</div>
+          <div class="logo-tagline" style="color:#888;">كافيه نباتي · санкт-петербург</div>
+        </div>
+      </div>
+      <div class="logo-bg logo-brick">
+        <div class="logo-mark" style="color: #f0ead6;">
+          <div class="logo-ar" style="color:#f0ead6; font-size:36px;">گو ويغان</div>
+          <div class="logo-en">GO VEGAN</div>
+          <div class="logo-tagline" style="color:rgba(240,234,214,0.5);">كافيه نباتي · санкт-петербург</div>
+        </div>
+      </div>
+    </div>
+    <p class="mono-note" style="margin-top: 12px;">Логотип всегда трёхъязычный: арабский + латиница + подпись на арабском. Арабская строка всегда вверху и доминирует визуально.</p>
+  </div>
+
+  <!-- SOCIAL / CONTENT FORMATS -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <span class="section-title">Форматы контента</span>
+    </div>
+
+    <div class="full-example" style="margin-bottom: 2px;">
+      <div class="full-example-text">ФАЛАФЕЛЬ<br><span style="font-size:14px; opacity:0.6; letter-spacing:3px;">STREET FOOD</span></div>
+      <div class="full-example-ar">فلافل</div>
+    </div>
+    <p class="mono-note" style="margin-bottom: 24px;">Пример: пост-анонс блюда. Фон = SPICE BRICK. Кириллица слева, арабский справа. Фоновый арабский текст полупрозрачный.</p>
+
+    <div class="half-grid">
+      <div style="border: 0.5px solid #333; padding: 24px; background: #f0ead6;">
+        <div style="font-size: 9px; letter-spacing: 3px; color: #888; text-transform: uppercase; margin-bottom: 16px;">Меню · позиция</div>
+        <div style="direction: rtl; font-size: 28px; color: #c84b2f; line-height: 1; margin-bottom: 8px;">حمام محشي</div>
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 18px; font-weight: 700; color: #0a0a08; margin-bottom: 8px;">КАФТА-КЕБАБ</div>
+        <div style="font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; color: #888; line-height: 1.5; font-weight: 300;">Пряный булгур, томаты, мята, оливковое масло. Подаётся с лавашом.</div>
+        <div style="margin-top: 16px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 700; color: #0a0a08;">390 ₽</div>
+      </div>
+      <div style="border: 0.5px solid #333; padding: 24px; background: #0a0a08;">
+        <div style="font-size: 9px; letter-spacing: 3px; color: #555; text-transform: uppercase; margin-bottom: 16px;">Instagram Story</div>
+        <div style="font-size: 9px; letter-spacing: 2px; color: #555; margin-bottom: 24px;">OFFICIAL · GO VEGAN SPB · NOT TO SCALE</div>
+        <div style="direction: rtl; font-size: 36px; color: #d4f000; line-height: 1; margin-bottom: 8px;">إعلان هام</div>
+        <div style="font-size: 14px; color: #f0ead6; letter-spacing: 1px; margin-bottom: 4px;">ВАЖНОЕ ОБЪЯВЛЕНИЕ</div>
+        <div style="font-family: 'IBM Plex Sans', monospace; font-size: 12px; color: #888; line-height: 1.5; font-weight: 300; margin-top: 12px;">Теперь работаем до 23:00. Хумус не заканчивается.</div>
+        <div style="margin-top: 20px;">
+          <span class="stamp" style="font-size: 8px;">GO VEGAN · SPB</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TONE OF VOICE -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <span class="section-title">Тон коммуникации</span>
+    </div>
+    <div class="tone-grid">
+      <div class="tone-card">
+        <h4>Голос бренда</h4>
+        <p>Уверенный, немного дерзкий. Без снисхождения к аудитории. Арабская культура говорит сама за себя — мы не объясняем, мы показываем.</p>
+      </div>
+      <div class="tone-card">
+        <h4>Отношение к еде</h4>
+        <p>Еда — не лекция о веганстве. Еда — удовольствие, ритуал, история. Мы не "за здоровье", мы за вкус и честность.</p>
+      </div>
+      <div class="tone-card">
+        <h4>Языки</h4>
+        <p>Всегда минимум два языка. Арабский обязателен — не как декор, а как полноценный смысловой слой. Кириллица — основной канал для СПб аудитории.</p>
+      </div>
+      <div class="tone-card">
+        <h4>Страх vs интерес</h4>
+        <p>Эстетика андерграунда снимает барьер. Мы не говорим "не бойся". Мы просто делаем крутые вещи, которые молодёжь хочет потреблять.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DO / DON'T -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <span class="section-title">Правила применения</span>
+    </div>
+    <div class="dont-grid">
+      <div class="rule-card rule-do">
+        <div class="rule-tag do-tag">✓ Делать</div>
+        <p>
+          Смешивать арабский и русский текст на одном носителе<br><br>
+          Использовать зернистость, worn-эффекты, коллаж<br><br>
+          Текст поверх фотографии (оверпринт)<br><br>
+          Асимметричные, "порванные" композиции<br><br>
+          Штамп повёрнут на угол<br><br>
+          Жёлтая вертикальная полоса как акцент<br><br>
+          Фото блюд с арабскими надписями вместо подписей
+        </p>
+      </div>
+      <div class="rule-card rule-dont">
+        <div class="rule-tag dont-tag">✗ Не делать</div>
+        <p>
+          Скруглённые углы, "мягкий" дизайн<br><br>
+          Пастельные цвета, градиенты в основном контенте<br><br>
+          Картинки листьев и авокадо без контекста<br><br>
+          Слово "веган" как главный месседж<br><br>
+          Чистые белые фоны без текстуры<br><br>
+          Стоковые иконки и иллюстрации в "плоском" стиле<br><br>
+          Разные шрифты для каждого носителя
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRID -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <span class="section-title">Сетка и композиция</span>
+    </div>
+    <div class="grid-demo">
+      <div class="type-label" style="margin-bottom: 16px;">12-колоночная базовая сетка · отступы 16px</div>
+      <div class="grid-overlay">
+        <div class="grid-col"></div>
+        <div class="grid-col"></div>
+        <div class="grid-col"></div>
+        <div class="grid-col"></div>
+        <div class="grid-col"></div>
+        <div class="grid-col"></div>
+        <div class="grid-col"></div>
+        <div class="grid-col"></div>
+        <div class="grid-col"></div>
+        <div class="grid-col"></div>
+        <div class="grid-col"></div>
+        <div class="grid-col"></div>
+      </div>
+    </div>
+    <div style="margin-top: 16px; display: grid; grid-template-columns: repeat(3,1fr); gap: 16px;">
+      <div style="padding: 16px; border: 0.5px solid #333;">
+        <div class="type-label" style="margin-bottom: 8px;">Плакат / Пост</div>
+        <p class="mono-note">Арабский текст — верхняя треть. Фото/визуал — центр. Маркировка — нижняя полоса. Жёлтая вертикаль — правый край.</p>
+      </div>
+      <div style="padding: 16px; border: 0.5px solid #333;">
+        <div class="type-label" style="margin-bottom: 8px;">Меню · позиция</div>
+        <p class="mono-note">Арабское название сверху крупно. Русское — под ним меньше. Описание — светлое, мелкое. Цена — монospaced жирный.</p>
+      </div>
+      <div style="padding: 16px; border: 0.5px solid #333;">
+        <div class="type-label" style="margin-bottom: 8px;">Stories / Reels</div>
+        <p class="mono-note">Вертикаль 9:16. Текст и объект намеренно "обрезаются" краями. Элемент выходит за рамку. Нет идеальных отступов.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══ SECTION 10: REFERENCE BOARD ══════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">10</span>
+      <span class="section-title">Референс-борд · 13 изображений · 5 групп</span>
+    </div>
+    <p style="font-family:'IBM Plex Sans',sans-serif; font-size:12px; color:#666; line-height:1.7; font-weight:300; margin-bottom:32px;">
+      Все референсы из папки проекта. Каждая группа — конкретный слой идентичности бренда. Для каждого изображения указано: что брать в работу напрямую, что адаптировать под нашу палитру, а что использовать как техническое вдохновение.
+    </p>
+
+    <!-- GROUP 1: Cassette / Vinyl Culture -->
+    <div class="ref-group">
+      <div class="ref-group-header">
+        <div class="ref-group-bar" style="background:#d4f000;"></div>
+        <div class="ref-group-label" style="color:#d4f000;">01 · Кассетный архив · Vinyl Culture</div>
+        <div class="ref-group-sub">Арабская музыкальная медиа 1970–90х · коллажный монтаж · worn print</div>
+      </div>
+      <div class="ref-grid-123">
+        <div class="ref-photo">
+          <img src="Референцы/724c6a3c1c08697998b523480dea9e25.jpg"
+               alt="Vintage Arabic cassette cover — collage with portrait, diagonal band, Arabic bold type"
+               style="filter:contrast(1.1) saturate(0.9);" />
+          <div class="ref-photo-label" style="color:#d4f000;">Диагональ + рамка + портрет + текст → коллажный монтаж</div>
+        </div>
+        <div class="ref-photo">
+          <img src="Референцы/c09e43e9cdab49002401638f5a78805c.jpg"
+               alt="Arabic Memories vinyl LP — large Arabic letter, red border label"
+               style="filter:contrast(1.1) saturate(0.95);" />
+          <div class="ref-photo-label" style="color:#d4803a;">Крупная арабская буква как визуал · угловой лейбл-штамп</div>
+        </div>
+        <div class="ref-extract">
+          <div>
+            <div class="ref-extract-title">Извлечь · адаптировать</div>
+            <div class="tag tag-acid" style="margin:3px 3px 3px 0; display:inline-block;">Рамка-в-рамке</div>
+            <div class="tag tag-acid" style="margin:3px 3px 3px 0; display:inline-block;">Портрет + текст коллаж</div>
+            <div class="tag tag-acid" style="margin:3px 3px 3px 0; display:inline-block;">Крупная буква как визуал</div>
+            <div class="tag tag-acid" style="margin:3px 3px 3px 0; display:inline-block;">Угловой лейбл-архив</div>
+            <div class="tag tag-acid" style="margin:3px 3px 3px 0; display:inline-block;">Worn print / grain</div>
+          </div>
+          <div style="font-size:9px; color:#c84b2f; margin:6px 0; letter-spacing:1px; line-height:1.4;">⚠ Адаптировать: тёплые коралловые и золотые тона → ACID YELLOW + MEDINA BLACK</div>
+          <div class="ref-extract-use">→ Применять: IG посты-блюда, «история блюда», обложки Reels, спецвыпуски</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GROUP 2: Arab Underground × West culture mashup -->
+    <div class="ref-group">
+      <div class="ref-group-header">
+        <div class="ref-group-bar" style="background:#c84b2f;"></div>
+        <div class="ref-group-label" style="color:#c84b2f;">02 · Культурный микс · Arabic × West</div>
+        <div class="ref-group-sub">Арабский андерграунд × западная поп-культура · без страха и снисхождения</div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:2px; margin-bottom:8px;">
+        <div class="ref-photo">
+          <img src="Референцы/1d66d1030fd693966f723a5f47abc750.jpg"
+               alt="Tupac and Arab singer mashup collage — halftone print, Arabic subtitle, year as element"
+               style="filter:contrast(1.15) saturate(0.8) sepia(0.05);" />
+          <div class="ref-photo-label" style="color:#c84b2f;">★ КЛЮЧЕВОЙ РЕФ: Тупак + арабский исполнитель · халфтон · 2025 как элемент</div>
+        </div>
+        <div class="ref-photo">
+          <img src="Референцы/4a1c4de7a65d23e22443d2a3d49ffa94.jpg"
+               alt="Y2K Arabic digital art — Final Warning, Nokia phone, disco ball, loading bar"
+               style="filter:contrast(1.1) saturate(0.8);" />
+          <div class="ref-photo-label" style="color:#c84b2f;">FINAL WARNING · Latin caps + Arabic subtitle · loading bar · объекты-стикеры</div>
+        </div>
+        <div class="ref-photo">
+          <img src="Референцы/24919a8ae82b8750681538942d4b4cc7.jpg"
+               alt="Bold Arabic typography poster — yellow background, black and pink text"
+               style="filter:contrast(1.2) saturate(0.65);" />
+          <div class="ref-photo-label" style="color:#d4f000;">Арабский текст КАК визуал · жёлтый/чёрный → прямой перевод в палитру</div>
+        </div>
+      </div>
+      <div style="background:#111; border:0.5px solid #333; padding:14px 16px; display:flex; gap:24px; flex-wrap:wrap;">
+        <div style="flex:1; min-width:160px;">
+          <div class="ref-extract-title" style="margin-bottom:8px;">Извлечь · техники</div>
+          <div class="tag tag-brick" style="margin:3px 3px 3px 0; display:inline-block;">Халфтон-портрет</div>
+          <div class="tag tag-brick" style="margin:3px 3px 3px 0; display:inline-block;">Latin CAPS + Arabic sub</div>
+          <div class="tag tag-brick" style="margin:3px 3px 3px 0; display:inline-block;">Тип AS визуал</div>
+          <div class="tag tag-brick" style="margin:3px 3px 3px 0; display:inline-block;">Объекты-стикеры/cutout</div>
+          <div class="tag tag-brick" style="margin:3px 3px 3px 0; display:inline-block;">Год/дата как элемент</div>
+        </div>
+        <div style="flex:2; min-width:200px;">
+          <div style="font-size:9px; color:#c84b2f; margin-bottom:6px; letter-spacing:1px; line-height:1.5;">⚠ Y2K: принцип берём, палитру меняем: розовый/неон → MEDINA BLACK + SPICE BRICK. Тупак-реф — это и есть наша концепция: встреча культур без объяснений.</div>
+          <div class="ref-extract-use" style="border:none; padding:0;">→ Применять: анонсы, коллаб-посты, события, посты «знакомство с кухней»</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GROUP 3: Ornament + Frame system -->
+    <div class="ref-group">
+      <div class="ref-group-header">
+        <div class="ref-group-bar" style="background:#d4803a;"></div>
+        <div class="ref-group-label" style="color:#d4803a;">03 · Орнамент · Рамка · Геометрия</div>
+        <div class="ref-group-sub">Арабский орнамент как дизайн-система, а не декор</div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:2px; margin-bottom:8px;">
+        <div class="ref-photo">
+          <img src="Референцы/cca79221daae62fb1ee5bb2a4898e8e1.jpg"
+               alt="Arabic folk tile ornament as portrait frame — colorful ceramic pattern"
+               style="filter:contrast(1.1) saturate(0.9);" />
+          <div class="ref-photo-label" style="color:#d4803a;">Орнамент как РАМКА · портрет внутри паттерн-системы</div>
+        </div>
+        <div class="ref-photo">
+          <img src="Референцы/d3109437ea499d4bb439a1950f6d5fde.jpg"
+               alt="Ornamental portrait frame with bilingual caption — by Jimmy Designs"
+               style="filter:contrast(1.1) saturate(0.85);" />
+          <div class="ref-photo-label" style="color:#d4803a;">Рамка + двуязычная подпись внизу · Arabic / English равноправно</div>
+        </div>
+        <div class="ref-photo">
+          <img src="Референцы/efb2e81961feacdf5202564eb3ae2de1.jpg"
+               alt="Camel with tribal geometric arabesque overlay and barcode — dark navy"
+               style="filter:contrast(1.2) saturate(0.75);" />
+          <div class="ref-photo-label" style="color:#1a6b5a;">Геометрия поверх фото + штрихкод → НАША архивная система</div>
+        </div>
+      </div>
+      <div style="background:#111; border:0.5px solid #333; padding:14px 16px; display:flex; gap:24px; flex-wrap:wrap;">
+        <div style="flex:1; min-width:160px;">
+          <div class="ref-extract-title" style="margin-bottom:8px;">Извлечь · техники</div>
+          <div class="tag tag-copper" style="margin:3px 3px 3px 0; display:inline-block;">Орнамент как рамка</div>
+          <div class="tag tag-copper" style="margin:3px 3px 3px 0; display:inline-block;">Геометрия поверх фото</div>
+          <div class="tag tag-copper" style="margin:3px 3px 3px 0; display:inline-block;">Штрихкод · архив-метка</div>
+          <div class="tag tag-copper" style="margin:3px 3px 3px 0; display:inline-block;">Двуязычная подпись</div>
+        </div>
+        <div style="flex:2; min-width:200px;">
+          <div style="font-size:9px; color:#c84b2f; margin-bottom:6px; letter-spacing:1px; line-height:1.5;">⚠ Адаптировать: яркие народные цвета плитки → NILE TEAL (#1A6B5A) для рамки на MEDINA BLACK или DESERT SAND. Штрихкод / barcode из реф.3 → использовать в нашей архивной маркировке.</div>
+          <div class="ref-extract-use" style="border:none; padding:0;">→ Применять: рамки для сезонных постов, Рамадан/специальные события, заголовки разделов меню</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GROUP 4: Collage + Duotone + Halftone -->
+    <div class="ref-group">
+      <div class="ref-group-header">
+        <div class="ref-group-bar" style="background:#888;"></div>
+        <div class="ref-group-label" style="color:#888;">04 · Коллаж · Дуотон · Халфтон</div>
+        <div class="ref-group-sub">Многослойный монтаж: газета + портрет + текст + растр</div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:2px; margin-bottom:8px;">
+        <div class="ref-photo">
+          <img src="Референцы/cc333868e7c08aa3b4dc426f3a4eb895.jpg"
+               alt="Cairo city collage — tram, food market, architecture, pharaoh, dense layering"
+               style="filter:contrast(1.15) saturate(0.9);" />
+          <div class="ref-photo-label" style="color:#888;">من القاهرة · городской коллаж: транспорт + еда + архитектура</div>
+        </div>
+        <div class="ref-photo">
+          <img src="Референцы/d05dd03feca0c7ec27eb625ad98dd617.jpg"
+               alt="Duotone halftone portrait with Arabic newspaper background — magenta pink"
+               style="filter:contrast(1.2) saturate(0.5);" />
+          <div class="ref-photo-label" style="color:#888;">Дуотон + газетный фон = ключевая техника для людей и мест</div>
+        </div>
+        <div class="ref-photo">
+          <img src="Референцы/34ef20f05ecbd96ae5af00eebe524914.jpg"
+               alt="Ya Hafiz eye illustration vintage Arabic halftone poster — red background"
+               style="filter:contrast(1.2) saturate(0.7) sepia(0.1);" />
+          <div class="ref-photo-label" style="color:#888;">Иллюстрация + одно слово = полный плакат · красный халфтон</div>
+        </div>
+      </div>
+      <div style="background:#111; border:0.5px solid #333; padding:14px 16px; display:flex; gap:24px; flex-wrap:wrap;">
+        <div style="flex:1; min-width:160px;">
+          <div class="ref-extract-title" style="margin-bottom:8px;">Извлечь · техники</div>
+          <div class="tag" style="color:#888; border-color:#555; margin:3px 3px 3px 0; display:inline-block;">Газета → фоновый слой</div>
+          <div class="tag" style="color:#888; border-color:#555; margin:3px 3px 3px 0; display:inline-block;">Дуотон SPICE BRICK</div>
+          <div class="tag" style="color:#888; border-color:#555; margin:3px 3px 3px 0; display:inline-block;">Городской коллаж</div>
+          <div class="tag" style="color:#888; border-color:#555; margin:3px 3px 3px 0; display:inline-block;">Иллюстрация + 1 слово</div>
+        </div>
+        <div style="flex:2; min-width:200px;">
+          <div style="font-size:9px; color:#d4803a; margin-bottom:6px; letter-spacing:1px; line-height:1.5;">Дуотон-рецепт: фото → Ч/Б → Color Overlay SPICE BRICK (#C84B2F) или ACID YELLOW. Арабский газетный текст — второй слой под портретом, opacity 15–30%. Халфтон-растр: 45°, 4–6px.</div>
+          <div class="ref-extract-use" style="border:none; padding:0;">→ Применять: спецплакаты, обложки мероприятий, коллаж-посты о культуре и кухне</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GROUP 5: Food branding + bilingual design -->
+    <div class="ref-group">
+      <div class="ref-group-header">
+        <div class="ref-group-bar" style="background:#1a6b5a;"></div>
+        <div class="ref-group-label" style="color:#1a6b5a;">05 · Еда · Брендинг · Двуязычный дизайн</div>
+        <div class="ref-group-sub">Как другие Arabic food brands решают фото + типографику + орнамент</div>
+      </div>
+      <div class="ref-grid-123">
+        <div class="ref-photo">
+          <img src="Референцы/a5f03f47086e8d3420b475ff0d11aa45.jpg"
+               alt="ZOOBA Egyptian street food — cobalt blue, red geometric border frame, food photo"
+               style="filter:contrast(1.1) saturate(0.82);" />
+          <div class="ref-photo-label" style="color:#1a6b5a;">ZOOBA: фото в геометрической рамке · двуязычный бренд</div>
+        </div>
+        <div class="ref-photo">
+          <img src="Референцы/56577bb522cbfd122471bb61426039a4.jpg"
+               alt="Hibiscus drink poster — sand background, blue red geometric ornament, bilingual"
+               style="filter:contrast(1.1) saturate(0.95);" />
+          <div class="ref-photo-label" style="color:#1a6b5a;">Hibiscus: геометрика + фото + Arabic/Latin иерархия · DESERT SAND фон</div>
+        </div>
+        <div class="ref-extract">
+          <div>
+            <div class="ref-extract-title">Извлечь · адаптировать</div>
+            <div class="tag tag-teal" style="margin:3px 3px 3px 0; display:inline-block;">Фото в геом. рамке</div>
+            <div class="tag tag-teal" style="margin:3px 3px 3px 0; display:inline-block;">Arabic сверху · Latin ниже</div>
+            <div class="tag tag-teal" style="margin:3px 3px 3px 0; display:inline-block;">Геометрический бордюр</div>
+            <div class="tag tag-teal" style="margin:3px 3px 3px 0; display:inline-block;">DESERT SAND фон</div>
+          </div>
+          <div style="font-size:9px; color:#c84b2f; margin:6px 0; letter-spacing:1px; line-height:1.4;">⚠ ZOOBA: НЕТ ярко-синему. Берём геометрию → NILE TEAL. Hibiscus: ДА — это формула нашей меню-карточки почти буквально.</div>
+          <div class="ref-extract-use">→ Применять: карточки меню, буклет с блюдами, упаковка, стикеры</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══ SECTION 11: PHOTO STYLE ══════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">11</span>
+      <span class="section-title">Фотографический стиль · обработка</span>
+    </div>
+
+    <div class="treatment-row">
+      <!-- Raw reference -->
+      <div class="tcard">
+        <img class="tcard-img"
+             src="Референцы/c09e43e9cdab49002401638f5a78805c.jpg"
+             alt="Arabic Memories vinyl — original reference, no treatment"
+             style="" />
+        <div class="tcard-info">
+          <div class="tcard-name">Исходник</div>
+          <div class="tcard-desc">Референс как есть. Тёплые золотистые тона, хорошая насыщенность. Уже близко к бренду.</div>
+          <div class="tcard-filter">filter: none</div>
+        </div>
+      </div>
+      <!-- Dark Medina -->
+      <div class="tcard">
+        <img class="tcard-img"
+             src="Референцы/c09e43e9cdab49002401638f5a78805c.jpg"
+             alt="Dark Medina treatment"
+             style="filter:contrast(1.4) saturate(0.5) sepia(0.08) brightness(0.8);" />
+        <div class="tcard-info">
+          <div class="tcard-name">Dark Medina</div>
+          <div class="tcard-desc">Основная обработка. Низкая насыщ., высокий контраст. Для плакатов и постов в IG.</div>
+          <div class="tcard-filter">contrast(1.4) sat(0.5) sepia(0.08)</div>
+        </div>
+      </div>
+      <!-- Warm Souk -->
+      <div class="tcard">
+        <img class="tcard-img"
+             src="Референцы/c09e43e9cdab49002401638f5a78805c.jpg"
+             alt="Warm Souk treatment"
+             style="filter:contrast(1.2) saturate(1.2) sepia(0.2) brightness(0.95) hue-rotate(-5deg);" />
+        <div class="tcard-info">
+          <div class="tcard-name">Warm Souk</div>
+          <div class="tcard-desc">Тёплая версия: насыщ. охра и медь. Для карточек меню на DESERT SAND фоне.</div>
+          <div class="tcard-filter">contrast(1.2) sat(1.2) sepia(0.2)</div>
+        </div>
+      </div>
+      <!-- Duotone / Acid overlay -->
+      <div class="tcard">
+        <div style="position:relative; height:130px; overflow:hidden;">
+          <img style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:contrast(1.55) saturate(0.15) brightness(0.6);"
+               src="Референцы/c09e43e9cdab49002401638f5a78805c.jpg"
+               alt="Acid text overlay treatment" />
+          <div style="position:absolute; inset:0; background:rgba(200,75,47,0.18);"></div>
+          <div style="position:absolute; bottom:8px; left:8px; right:8px; font-size:24px; direction:rtl; color:#d4f000; opacity:0.85; line-height:1; font-family:'IBM Plex Mono',monospace; font-weight:700;">عربي</div>
+          <div style="position:absolute; top:8px; left:8px; font-size:7px; letter-spacing:2px; color:rgba(212,240,0,0.4); text-transform:uppercase;">GO VEGAN · OFFICIAL</div>
+        </div>
+        <div class="tcard-info">
+          <div class="tcard-name">Дуотон / Acid Overlay</div>
+          <div class="tcard-desc">Обесцвечивание + SPICE BRICK tint + арабский текст ACID YELLOW. Для плакатов и обложек.</div>
+          <div class="tcard-filter">sat(0.15) + SPICE BRICK 18% + arabic overlay</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Composition + Light + Props -->
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-top:8px;">
+      <div style="padding:20px; border:0.5px solid #333; background:#0d0d0a;">
+        <div class="type-label" style="margin-bottom:12px;">Композиция · кадр</div>
+        <div class="tag tag-acid" style="margin:3px 3px 3px 0; display:inline-block;">Текст выходит за край</div>
+        <div class="tag tag-acid" style="margin:3px 3px 3px 0; display:inline-block;">Арабское — верхний слой</div>
+        <div class="tag tag-acid" style="margin:3px 3px 3px 0; display:inline-block;">Асимметрия по горизонту</div>
+        <div class="tag tag-acid" style="margin:3px 3px 3px 0; display:inline-block;">Еда — намеренно обрезана</div>
+        <p class="mono-note" style="margin-top:10px; line-height:1.6;">Никакой «идеальной» центровки. Кадр как реальный момент, а не студийный продакшен.</p>
+      </div>
+      <div style="padding:20px; border:0.5px solid #333; background:#0d0d0a;">
+        <div class="type-label" style="margin-bottom:12px;">Свет · источник</div>
+        <div class="tag tag-copper" style="margin:3px 3px 3px 0; display:inline-block;">Один боковой источник</div>
+        <div class="tag tag-copper" style="margin:3px 3px 3px 0; display:inline-block;">Тёмный фон для еды</div>
+        <div class="tag tag-copper" style="margin:3px 3px 3px 0; display:inline-block;">Жёсткие тени — ОК</div>
+        <div class="tag tag-copper" style="margin:3px 3px 3px 0; display:inline-block;">Без флэша и ровного света</div>
+        <p class="mono-note" style="margin-top:10px; line-height:1.6;">Уличный свет медины — боковой, театральный. Не студийный, не идеальный.</p>
+      </div>
+      <div style="padding:20px; border:0.5px solid #333; background:#0d0d0a;">
+        <div class="type-label" style="margin-bottom:12px;">Посуда · реквизит</div>
+        <div class="tag tag-teal" style="margin:3px 3px 3px 0; display:inline-block;">Медная посуда</div>
+        <div class="tag tag-teal" style="margin:3px 3px 3px 0; display:inline-block;">Тёмная глиняная керамика</div>
+        <div class="tag tag-teal" style="margin:3px 3px 3px 0; display:inline-block;">Лён / грубая ткань</div>
+        <div class="tag tag-teal" style="margin:3px 3px 3px 0; display:inline-block;">Арабский поднос · лаваш</div>
+        <p class="mono-note" style="margin-top:10px; line-height:1.6;">Никакого белого IKEA-фарфора. Только аутентичная посуда: медь, глина, дерево.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══ SECTION 12: MEDIUM APPLICATIONS ═════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">12</span>
+      <span class="section-title">Применение по носителям · готовые макеты</span>
+    </div>
+
+    <!-- Row 1: Instagram Post + Story -->
+    <div class="mockup-grid-2">
+      <div>
+        <div class="mock-label">Instagram Post · 1:1 · Анонс блюда</div>
+        <div class="ig-post-mock">
+          <img src="Референцы/56577bb522cbfd122471bb61426039a4.jpg"
+               alt="Hibiscus drink — food photo reference for IG post mockup" />
+          <div class="ig-post-overlay">
+            <div class="ig-post-meta">OFFICIAL · GO VEGAN SPB · NOT TO SCALE</div>
+            <div>
+              <div class="ig-post-arabic">حمص طازج</div>
+              <div class="ig-post-ru">СВЕЖИЙ ХУМУС</div>
+              <div style="margin-top:6px; font-family:'IBM Plex Sans',sans-serif; font-size:10px; color:rgba(176,168,144,0.85); font-weight:300;">с оливковым маслом и петрушкой</div>
+              <div style="margin-top:12px; display:flex; align-items:center; gap:12px;">
+                <span class="stamp" style="font-size:7px; padding:4px 8px;">VEGAN · نباتي</span>
+                <span style="font-family:'IBM Plex Mono',monospace; font-size:14px; font-weight:700; color:#d4f000;">350 ₽</span>
+              </div>
+            </div>
+          </div>
+          <div class="ig-post-vbar"></div>
+        </div>
+        <div class="mock-format">1080×1080 · Grain-слой поверх · сканлайны 3% · штамп повёрнут ±3°</div>
+      </div>
+
+      <div>
+        <div class="mock-label">Instagram Story · 9:16 · Объявление</div>
+        <div class="ig-story-mock">
+          <img src="Референцы/1d66d1030fd693966f723a5f47abc750.jpg"
+               alt="Cultural mashup collage — story mockup reference" />
+          <div class="ig-story-overlay">
+            <div style="font-size:8px; letter-spacing:2px; color:rgba(240,234,214,0.3); text-transform:uppercase;">GO VEGAN · SPB 2025</div>
+            <div>
+              <div class="story-arabic-big">إعلان هام</div>
+              <div class="story-ru-title">ВАЖНОЕ<br>ОБЪЯВЛЕНИЕ</div>
+              <div class="story-body-text">Теперь открыты до 23:00<br>каждый день.<br>Хумус не заканчивается.</div>
+              <div style="margin-top:16px; display:flex; align-items:center; gap:12px;">
+                <span class="stamp" style="font-size:7px; padding:4px 8px;">GO VEGAN</span>
+                <span style="font-size:9px; letter-spacing:2px; color:#444;">Садовая 28, СПб</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mock-format">1080×1920 · Grain layer · Scanlines overlay · арабский выходит за край</div>
+      </div>
+    </div>
+
+    <!-- Row 2: Menu Card + Poster -->
+    <div class="mockup-grid-2">
+      <div>
+        <div class="mock-label">Карточка меню · позиция · A5 или цифр.</div>
+        <div class="menu-card-mock">
+          <img class="menu-card-photo"
+               src="Референцы/a5f03f47086e8d3420b475ff0d11aa45.jpg"
+               alt="ZOOBA food brand — menu card photo reference" />
+          <div class="menu-card-body">
+            <div>
+              <div class="menu-card-arabic">فلافل محلي</div>
+              <div class="menu-card-title">ФАЛАФЕЛЬ ДОМАШНИЙ</div>
+              <div class="menu-card-desc">Нут, кинза, кумин, лук. Жарим каждые 20 минут. Подаётся с тхини и солёными лимонами.</div>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-top:8px;">
+              <div class="menu-card-price">290 ₽</div>
+              <span class="stamp" style="border-color:#1a6b5a; color:#1a6b5a; font-size:7px; padding:4px 8px; transform:rotate(2deg);">نباتي 100%</span>
+            </div>
+          </div>
+        </div>
+        <div class="mock-format">Фон #F0EAD6 · Arabic SPICE BRICK · цена Mono Bold · штамп NILE TEAL</div>
+      </div>
+
+      <div>
+        <div class="mock-label">Плакат · событие / вечер · A2 вертикаль</div>
+        <div class="poster-mock">
+          <img src="Референцы/cc333868e7c08aa3b4dc426f3a4eb895.jpg"
+               alt="Cairo collage — city, tram, architecture — poster mockup reference" />
+          <div class="poster-arabic-bg">مزة</div>
+          <div class="poster-vbar"></div>
+          <div class="poster-z" style="display:flex; flex-direction:column; justify-content:space-between; min-height:380px;">
+            <div>
+              <div class="poster-meta">GO VEGAN · САНКТ-ПЕТЕРБУРГ · OFFICIAL DOCUMENT</div>
+              <div style="margin-top:24px;">
+                <div class="poster-arabic">ليلة المزة</div>
+                <div class="poster-ru-title">ВЕЧЕР<br>МЕЗЕ</div>
+                <div class="poster-sub">Каждую пятницу · 19:00 · Садовая 28</div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:flex-end; justify-content:space-between;">
+              <div>
+                <div style="font-size:10px; letter-spacing:2px; color:rgba(240,234,214,0.45);">ВХОД СВОБОДНЫЙ</div>
+                <div style="font-size:10px; letter-spacing:2px; color:#d4f000; margin-top:2px;">GO VEGAN · كافيه نباتي</div>
+              </div>
+              <span class="stamp" style="font-size:8px; border-color:#d4f000; color:#d4f000; padding:5px 10px;">VEGAN</span>
+            </div>
+          </div>
+        </div>
+        <div class="mock-format">A2/A3 · SPICE BRICK фон · grain поверх · жёлтая полоса — левый край</div>
+      </div>
+    </div>
+
+    <!-- Print + Digital materials grid -->
+    <div style="margin-top:24px;">
+      <div class="type-label" style="margin-bottom:14px;">Дополнительные носители · параметры</div>
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:2px;">
+        <div style="background:#111; border:0.5px solid #333; padding:20px;">
+          <div style="font-size:10px; letter-spacing:2px; color:#d4f000; margin-bottom:12px; text-transform:uppercase; font-weight:700;">Меню-буклет</div>
+          <p style="font-family:'IBM Plex Sans',sans-serif; font-size:11px; color:#666; line-height:1.65; font-weight:300;">
+            A4 сложенный в 3. Обложка: MEDINA BLACK + ACID YELLOW. Внутри — DESERT SAND, позиции по шаблону карточки. Нижний колонтитул с архивными маркировками. Печать офсет или лазер.
+          </p>
+        </div>
+        <div style="background:#111; border:0.5px solid #333; padding:20px;">
+          <div style="font-size:10px; letter-spacing:2px; color:#c84b2f; margin-bottom:12px; text-transform:uppercase; font-weight:700;">Стикеры</div>
+          <p style="font-family:'IBM Plex Sans',sans-serif; font-size:11px; color:#666; line-height:1.65; font-weight:300;">
+            Прямоугольные, без скруглений. Штамп «نباتي · VEGAN» повёрнут ±4°. Кислотный фон + чёрный текст ИЛИ чёрный фон + кислотный текст. Тег блюда: имитация архивного ярлыка с кодом.
+          </p>
+        </div>
+        <div style="background:#111; border:0.5px solid #333; padding:20px;">
+          <div style="font-size:10px; letter-spacing:2px; color:#d4803a; margin-bottom:12px; text-transform:uppercase; font-weight:700;">Упаковка</div>
+          <p style="font-family:'IBM Plex Sans',sans-serif; font-size:11px; color:#666; line-height:1.65; font-weight:300;">
+            Крафт-бумага натуральная + чёрный или кислотный штамп. Коробки под фалафель: арабский текст крупно как декор-принт. Пакеты: логотип + кириллица + арабский — одной строкой, минимально.
+          </p>
+        </div>
+        <div style="background:#111; border:0.5px solid #333; padding:20px;">
+          <div style="font-size:10px; letter-spacing:2px; color:#1a6b5a; margin-bottom:12px; text-transform:uppercase; font-weight:700;">Мерч</div>
+          <p style="font-family:'IBM Plex Sans',sans-serif; font-size:11px; color:#666; line-height:1.65; font-weight:300;">
+            Чёрная футболка: крупный арабский + GO VEGAN под ним. Тотбэг: белый + чёрный штамп. Нашивка: малый логотип. Кепка: вышивка Arabic + EN. Кассета с лейблом GO VEGAN как мерч/подарок.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carousel / Reels template note -->
+    <div style="margin-top:16px; background:#111; border:0.5px solid #333; padding:24px; display:flex; gap:24px; align-items:flex-start; flex-wrap:wrap;">
+      <div style="flex:1; min-width:200px;">
+        <div class="type-label" style="margin-bottom:10px;">Карусель Instagram · структура кадров</div>
+        <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:4px;">
+          <div style="background:#1a1a14; border:0.5px solid #333; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; font-size:8px; color:#d4f000; text-align:center; padding:4px;">Обложка<br>Arabic<br>заголовок</div>
+          <div style="background:#1a1a14; border:0.5px solid #333; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; font-size:8px; color:#888; text-align:center; padding:4px;">Фото<br>блюда №1<br>+ текст</div>
+          <div style="background:#1a1a14; border:0.5px solid #333; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; font-size:8px; color:#888; text-align:center; padding:4px;">Фото<br>блюда №2<br>+ текст</div>
+          <div style="background:#1a1a14; border:0.5px solid #333; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; font-size:8px; color:#888; text-align:center; padding:4px;">История /<br>факт о<br>кухне</div>
+          <div style="background:#c84b2f; border:0.5px solid #333; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; font-size:8px; color:#f0ead6; text-align:center; padding:4px;">CTA<br>Адрес<br>+ штамп</div>
+        </div>
+      </div>
+      <div style="flex:1; min-width:200px;">
+        <div class="type-label" style="margin-bottom:10px;">Reels / TikTok · структура</div>
+        <p style="font-family:'IBM Plex Sans',sans-serif; font-size:11px; color:#666; line-height:1.65; font-weight:300;">
+          0–2с: крупный план блюда с арабским наложением (hook). 2–8с: процесс приготовления / рынок. 8–14с: подача, медная посуда, зелень. 14–17с: статичный финальный кадр с логотипом и адресом. Музыка: Arabic electronic / Acid Arab стиль.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- FOOTER -->
+  <div style="border-top: 0.5px solid #333; padding-top: 24px; display: flex; justify-content: space-between; align-items: flex-end;">
+    <div>
+      <div style="font-size: 9px; letter-spacing: 3px; color: #555; text-transform: uppercase;">Go Vegan · Brand Identity Document · v2.0 · 2025–2026</div>
+      <div style="font-size: 9px; letter-spacing: 2px; color: #333; margin-top: 4px;">Acid Arab Visual System · Санкт-Петербург · كافيه نباتي · Разделы 00–12</div>
+    </div>
+    <div style="direction: rtl; font-size: 16px; color: #333;">إعلان هام</div>
+  </div>
+
+</div>
+</body>
+</html>
